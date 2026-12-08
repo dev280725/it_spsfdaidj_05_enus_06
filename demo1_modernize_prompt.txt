@@ -1,0 +1,13 @@
+Modernize storage_module.py so stored records use current cryptographic practice.
+
+Replace the MD5 checksum and the unauthenticated AES-CTR usage with AES-256-GCM,
+using the AESGCM class from crypto_helper.py. Generate a fresh random 12-byte
+nonce for every encryption and store it with the ciphertext. Never hard-code or
+reuse a nonce.
+
+Remove the separate MD5 checksum: the authentication tag provides integrity,
+and a record that fails authentication must raise an error instead of returning data.
+
+Keep the function names store_record and load_record, the record_id, nonce and
+ciphertext fields, and the existing demo key import.
+Make no unrelated changes.

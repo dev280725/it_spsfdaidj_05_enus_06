@@ -1,0 +1,6 @@
+Assess storage_module.py for cryptographic weaknesses.
+
+List each finding with the line it affects, why it matters, and the
+current practice that should replace it.
+
+Do not change any code.
